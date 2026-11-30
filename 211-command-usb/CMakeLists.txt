@@ -1,0 +1,35 @@
+cmake_minimum_required(VERSION 3.15)
+set(PICO_BOARD pico)
+set(PICO_PLATFORM rp2040)
+include(pico_sdk_import.cmake)
+project(211_command_usb)
+pico_sdk_init()
+set(LOG_LEVEL 3 CACHE STRING "Logging verbosity")
+add_executable(${PROJECT_NAME}
+    ${CMAKE_CURRENT_SOURCE_DIR}/device/device.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/led/led.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/logging/log.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/main.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/memory/memory.c
+)
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/device
+    ${CMAKE_CURRENT_SOURCE_DIR}/led
+    ${CMAKE_CURRENT_SOURCE_DIR}/logging
+    ${CMAKE_CURRENT_SOURCE_DIR}/memory
+)
+target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra)
+target_compile_definitions(${PROJECT_NAME} PRIVATE DEVICE_BOARD="${PICO_BOARD}" LOG_LEVEL=${LOG_LEVEL})
+target_link_libraries(${PROJECT_NAME} pico_stdlib pico_unique_id hardware_clocks)
+pico_set_linker_script(${PROJECT_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/memmap_rp2040.ld)
+pico_enable_stdio_usb(${PROJECT_NAME} 1)
+pico_enable_stdio_uart(${PROJECT_NAME} 0)
+pico_add_extra_outputs(${PROJECT_NAME})
+
+# Optional comparison builds for lessons 2.1.3 and 2.1.5; default follows the course baseline.
+option(COMMAND_TABLE_MUTABLE "Store the command table in RAM" OFF)
+option(INFO_COMPACT_LAYOUT "Reorder info_t fields to reduce padding" OFF)
+target_compile_definitions(${PROJECT_NAME} PRIVATE
+    COMMAND_TABLE_MUTABLE=$<BOOL:${COMMAND_TABLE_MUTABLE}>
+    INFO_COMPACT_LAYOUT=$<BOOL:${INFO_COMPACT_LAYOUT}>)

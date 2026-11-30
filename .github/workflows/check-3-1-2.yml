@@ -1,0 +1,39 @@
+name: Проверка 3.1.2 Измерение температуры
+
+# Подготовлено локально. Запуск вручную после проверки на плате и добавления логов.
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Измерение температуры
+    runs-on: ubuntu-latest
+    steps:
+      - name: Репозиторий обучающегося
+        uses: actions/checkout@v7
+        with:
+          path: student
+
+      - name: Проверки курса
+        uses: actions/checkout@v7
+        with:
+          repository: ant-lab-ru/es-test
+          path: es-test
+
+      - name: Инструменты сборки
+        uses: ant-lab-ru/es-test/.github/actions/pico-toolchain@master
+
+      - name: Проверка
+        run: es-test/checks/check-3-1-2.sh student "311-adc"
+        env:
+          CHECKS_JSON: ${{ runner.temp }}/report.json
+
+      - name: Отправка результата на платформу
+        if: always()
+        env:
+          ES_ACCOUNT_SECRET: ${{ secrets.ES_ACCOUNT_SECRET }}
+          REPORT: ${{ runner.temp }}/report.json
+        run: python3 student/.github/scripts/send_report.py

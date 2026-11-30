@@ -1,0 +1,19 @@
+cmake_minimum_required(VERSION 3.15)
+set(PICO_BOARD pico)
+set(PICO_PLATFORM rp2040)
+include(pico_sdk_import.cmake)
+project(122_led_button)
+pico_sdk_init()
+set(LOG_LEVEL 3 CACHE STRING "Logging verbosity")
+add_executable(${PROJECT_NAME}
+    ${CMAKE_CURRENT_SOURCE_DIR}/main.c
+)
+target_include_directories(${PROJECT_NAME} PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/.
+)
+target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra)
+target_compile_definitions(${PROJECT_NAME} PRIVATE DEVICE_BOARD="${PICO_BOARD}" LOG_LEVEL=${LOG_LEVEL})
+target_link_libraries(${PROJECT_NAME} pico_stdlib pico_unique_id hardware_clocks)
+pico_set_linker_script(${PROJECT_NAME} ${CMAKE_CURRENT_SOURCE_DIR}/memmap_rp2040.ld)
+
+pico_add_extra_outputs(${PROJECT_NAME})
