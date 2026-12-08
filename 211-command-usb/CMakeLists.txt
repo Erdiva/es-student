@@ -27,9 +27,9 @@ pico_enable_stdio_usb(${PROJECT_NAME} 1)
 pico_enable_stdio_uart(${PROJECT_NAME} 0)
 pico_add_extra_outputs(${PROJECT_NAME})
 
-# Optional comparison builds for lessons 2.1.3 and 2.1.5; default follows the course baseline.
+# Comparison builds for lessons 2.1.3 and 2.1.5; default uses the completed compact layout.
 option(COMMAND_TABLE_MUTABLE "Store the command table in RAM" OFF)
-option(INFO_COMPACT_LAYOUT "Reorder info_t fields to reduce padding" OFF)
+option(INFO_COMPACT_LAYOUT "Reorder info_t fields to reduce padding" ON)
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     COMMAND_TABLE_MUTABLE=$<BOOL:${COMMAND_TABLE_MUTABLE}>
     INFO_COMPACT_LAYOUT=$<BOOL:${INFO_COMPACT_LAYOUT}>)

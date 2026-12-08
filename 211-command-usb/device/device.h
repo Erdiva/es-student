@@ -11,17 +11,18 @@ void device_info(void);
 
 
 #ifndef INFO_COMPACT_LAYOUT
-#define INFO_COMPACT_LAYOUT 0
+#define INFO_COMPACT_LAYOUT 1
 #endif
 struct info_t {
 #if INFO_COMPACT_LAYOUT
     uint32_t version;
+    char name[13];
     uint8_t revision;
 #else
     uint8_t revision;
     uint32_t version;
-#endif
     char name[13];
+#endif
 };
 extern struct info_t device_card;
 void dev_info(void);
