@@ -1,0 +1,36 @@
+name: Модуль 4 — сборка и тесты драйвера
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '411-i2c-spi/**'
+      - '421-bme/**'
+      - 'libs/bme280-driver/**'
+      - 'libs/stdio-text-protocol/**'
+      - '.github/workflows/module-4-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Тесты драйвера на модели датчика
+        run: |
+          cmake -S 421-bme/host-tests -B "$RUNNER_TEMP/bme-host" -G 'Unix Makefiles' -DCMAKE_C_COMPILER=gcc
+          cmake --build "$RUNNER_TEMP/bme-host" --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/bme-host" --output-on-failure
+      - uses: ant-lab-ru/es-test/.github/actions/pico-toolchain@master
+      - name: Сборка прошивок
+        run: |
+          for project in 411-i2c-spi 421-bme; do
+            cmake -S "$project" -B "$RUNNER_TEMP/$project" -G 'Unix Makefiles'
+            cmake --build "$RUNNER_TEMP/$project" --parallel 2
+          done
+      - name: Сборка опыта с миганием на втором ядре
+        run: |
+          cmake -S 411-i2c-spi -B "$RUNNER_TEMP/411-blink" -G 'Unix Makefiles' -DSLAVE_BLINK_DEMO=ON
+          cmake --build "$RUNNER_TEMP/411-blink" --parallel 2

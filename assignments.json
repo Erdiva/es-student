@@ -699,5 +699,109 @@
       "На 115 200 и 9600 бит/с по графику прочитан символ `U`",
       "Лог `device-3-3-5.log` снят, коммит отправлен, проверка `3.3.5` зелёная"
     ]
+  },
+  {
+    "task": "4.1.1",
+    "title": "Ведущий I²C",
+    "project": "411-i2c-spi",
+    "board_script": "check-4-1-1.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "`i2c_write_reg` и `i2c_read_reg` передают один байт значения.",
+      "Из регистра ID получен ответ датчика, а в проекте есть лог `device-4-1-1.log`."
+    ]
+  },
+  {
+    "task": "4.1.2",
+    "title": "Ведущий SPI",
+    "project": "411-i2c-spi",
+    "board_script": "check-4-1-2.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "Проект `411-i2c-spi` собирается с общими библиотеками курса.",
+      "`help` показывает `spi_write` и `spi_read`.",
+      "С шестиконтактным BME280 чтение возвращает ID. С четырёхконтактным модулем лог содержит нулевой ответ."
+    ]
+  },
+  {
+    "task": "4.1.3",
+    "title": "Ведомое устройство на втором ядре",
+    "project": "411-i2c-spi",
+    "board_script": "check-4-1-3.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "Ведомое запускает отдельный суперцикл на ядре 1.",
+      "Ведущий отвечает на `help`, пока светодиод мигает."
+    ]
+  },
+  {
+    "task": "4.1.4",
+    "title": "Доступ к ведомому устройству по I²C",
+    "project": "411-i2c-spi",
+    "board_script": "check-4-1-4.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "Учебное ведомое отвечает по адресу `0x42` и управляет светодиодом через регистры.",
+      "В логе `device-4-1-4.log` есть ответы ведомого и BME280."
+    ]
+  },
+  {
+    "task": "4.1.5",
+    "title": "Доступ к ведомому устройству по SPI",
+    "project": "411-i2c-spi",
+    "board_script": "check-4-1-5.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "Оба интерфейса учебного ведомого меняют одно и то же состояние светодиода.",
+      "Лог `device-4-1-5.log` подтверждает перекрёстный обмен и ответ BME280."
+    ]
+  },
+  {
+    "task": "4.2.1",
+    "title": "Инициализация драйвера BME280",
+    "project": "421-bme",
+    "board_script": "check-4-2-1.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "Библиотека `libs/bme280-driver` собирается без Pico SDK, тесты первого задания проходят на компьютере.",
+      "После `bme_init` команда `read_regs 0xD0 1` возвращает `BME280_OK 0x60`.",
+      "В проекте есть лог `device-4-2-1.log` с отказом на свободном адресе и возвратом к рабочему."
+    ]
+  },
+  {
+    "task": "4.2.2",
+    "title": "Однократное измерение BME280",
+    "project": "421-bme",
+    "board_script": "check-4-2-2.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "Ручное измерение через `write_reg` и `read_regs` даёт восемь байтов данных. Повторное чтение без нового запуска возвращает те же байты.",
+      "`bme_raw` возвращает три отсчёта одного нового измерения.",
+      "Тесты второго задания проходят, а в проекте есть лог `device-4-2-2.log`."
+    ]
+  },
+  {
+    "task": "4.2.3",
+    "title": "Измерения BME280 в физических величинах",
+    "project": "421-bme",
+    "board_script": "check-4-2-3.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "Один вызов `bme280_measure()` запускает одно новое измерение и переводит его в физические величины.",
+      "Контрольный пример на компьютере даёт `T=2508 P=100653 H=32504`.",
+      "В проекте есть лог `device-4-2-3.log`."
+    ]
+  },
+  {
+    "task": "4.2.4",
+    "title": "Телеметрия BME280",
+    "project": "421-bme",
+    "board_script": "check-4-2-4.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "После запуска прошивки строк `TM` нет, а `bme_tm 1000` включает вывод раз в секунду.",
+      "Между строками `TM` прибор отвечает на команды.",
+      "После сбоя прибор повторяет инициализацию с тем же периодом, а в проекте есть лог `device-4-2-4.log`."
+    ]
   }
 ]
