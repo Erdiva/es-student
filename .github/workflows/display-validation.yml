@@ -1,0 +1,31 @@
+name: Дисплей — сборка и тесты
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '431-display/**'
+      - 'libs/**'
+      - '.github/workflows/display-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Тесты драйвера, геометрии, текста и протокола
+        run: |
+          cmake -S 431-display/host-tests -B "$RUNNER_TEMP/display-host" -G 'Unix Makefiles' -DCMAKE_C_COMPILER=gcc
+          cmake --build "$RUNNER_TEMP/display-host" --parallel 2
+          ctest --test-dir "$RUNNER_TEMP/display-host" --output-on-failure
+      - uses: ant-lab-ru/es-test/.github/actions/pico-toolchain@master
+      - name: Сборка прошивки дисплея
+        run: |
+          cmake -S 431-display -B "$RUNNER_TEMP/431-display" -G 'Unix Makefiles'
+          cmake --build "$RUNNER_TEMP/431-display" --parallel 2
+      - name: Совместимость с предыдущими проектами
+        run: |
+          for project in 231-firmware-template 411-i2c-spi 421-bme; do
+            cmake -S "$project" -B "$RUNNER_TEMP/$project" -G 'Unix Makefiles'
+            cmake --build "$RUNNER_TEMP/$project" --parallel 2
+          done

@@ -803,5 +803,53 @@
       "Между строками `TM` прибор отвечает на команды.",
       "После сбоя прибор повторяет инициализацию с тем же периодом, а в проекте есть лог `device-4-2-4.log`."
     ]
+  },
+  {
+    "task": "4.3.1",
+    "title": "Подключение ILI9341",
+    "project": "431-display",
+    "board_script": "scripts/check-4-3-1.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "Команда `disp_test_bus` записывает в регистр два значения по SPI, читает каждое обратно и восстанавливает исходное значение.",
+      "Подсветка переключается командами по USB.",
+      "В проекте сохранён журнал `scripts/device-4-3-1.log`."
+    ]
+  },
+  {
+    "task": "4.3.2",
+    "title": "Драйвер ILI9341",
+    "project": "431-display",
+    "board_script": "scripts/check-4-3-2.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "После сброса на экране три вертикальные полосы слева направо — красная, зелёная и синяя.",
+      "Команды позволяют узнать размер дисплея и залить его одним цветом.",
+      "В проекте сохранён журнал `scripts/device-4-3-2.log`."
+    ]
+  },
+  {
+    "task": "4.3.3",
+    "title": "Геометрический драйвер дисплея",
+    "project": "431-display",
+    "board_script": "scripts/check-4-3-3.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "На экране видны рамка, отрезок и залитый прямоугольник.",
+      "Команда с корректно записанной координатой за границей возвращает `ERR_DISPLAY`.",
+      "В проекте сохранён журнал `scripts/device-4-3-3.log`."
+    ]
+  },
+  {
+    "task": "4.3.4",
+    "title": "Текстовый драйвер дисплея",
+    "project": "431-display",
+    "board_script": "scripts/check-4-3-4.py",
+    "status": "files_prepared; hardware_evidence_pending",
+    "requirements": [
+      "После сброса поверх трёх полос видны адрес сайта и надпись о курсе.",
+      "Команда `disp_text` сохраняет два пробела в `A  B`. Текст переносится на новую строку. У нижнего края выводится столько целых глифов, сколько помещается.",
+      "В проекте сохранён журнал `scripts/device-4-3-4.log`."
+    ]
   }
 ]
